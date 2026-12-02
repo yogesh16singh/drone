@@ -1,0 +1,9 @@
+services:
+  fieldline:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - fieldline-data:/app/data
+volumes:
+  fieldline-data:

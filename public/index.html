@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b19">
+  <title>Fieldline | Live Incident Response</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Fieldline home"><span class="logo">◈</span> FIELDLINE</a>
+    <span class="product">Incident response</span>
+    <div id="top-actions"></div>
+  </header>
+  <main id="app">
+    <section id="entry" class="entry"></section>
+    <section id="workspace" hidden>
+      <div class="incident-header">
+        <div><div class="eyebrow" id="site"></div><h1 id="title"></h1><div id="summary" class="summary"></div></div>
+        <div class="incident-actions" id="incident-actions"></div>
+      </div>
+      <div class="banner" id="notice" role="status" hidden></div>
+      <section id="brief" class="brief" aria-label="Incident brief"></section>
+      <nav class="tabs" aria-label="Incident sections">
+        <button data-tab="overview" aria-selected="true">Overview</button>
+        <button data-tab="activity" aria-selected="false">Activity &amp; review</button>
+      </nav>
+      <div id="overview" class="grid">
+        <section class="panel map-panel">
+          <header class="panel-head"><div><h2>Situation map</h2><p id="map-subtitle">Simulated site plan</p></div><div id="map-actions" class="small-actions"></div></header>
+          <div class="map-wrap" id="map-wrap">
+            <canvas id="map" tabindex="0" aria-label="Situation map. Use the map tools to add annotations or share a position."></canvas>
+            <div class="map-compass">N<br>△</div>
+            <div class="map-legend"><span class="mint">◆</span> Drone <span class="blue">●</span> Participant <span class="amber">◆</span> Annotation</div>
+          </div>
+          <div id="map-editor" hidden></div>
+          <div id="features" class="features"></div>
+        </section>
+        <aside class="side">
+          <section class="panel"><header class="panel-head"><div><h2>Drone operations</h2><p>Simulated aerial observations</p></div><span id="drone-count" class="count"></span></header><div id="drones" class="contents"></div>
+            <div id="feed-area" hidden><canvas id="feed" aria-label="Synthetic drone view"></canvas><div id="feed-status"></div></div>
+          </section>
+          <section class="panel"><header class="panel-head"><div><h2>Participants</h2><p>Presence and last known position</p></div><span id="people-count" class="count"></span></header><div id="people" class="contents"></div></section>
+        </aside>
+        <section class="panel communications"><header class="panel-head"><div><h2>Communications</h2><p>Observations, messages and requests</p></div><button id="compose" data-action="compose">New update</button></header><div id="messages" class="contents"></div></section>
+      </div>
+      <section id="activity" class="panel activity" hidden>
+        <header class="panel-head"><div><h2>Incident activity</h2><p id="review-summary"></p></div><button data-action="export">Export record</button></header>
+        <div class="activity-controls"><label>Filter <select id="event-filter"><option value="">All activity</option><option>Communications</option><option>Participants</option><option>Map</option><option>Drones</option><option>Lifecycle</option></select></label><label>Search <input id="event-search" type="search" placeholder="Find an event"></label></div>
+        <div id="events" class="contents"></div>
+        <button id="more-events" data-action="more-events" hidden>Show earlier events</button>
+      </section>
+      <nav id="phone-bar" class="phone-bar" aria-label="Field actions" hidden>
+        <button type="button" data-action="place">Locate</button>
+        <button type="button" data-action="share">Share</button>
+        <button type="button" data-action="compose">Message</button>
+      </nav>
+    </section>
+  </main>
+  <dialog id="dialog"><div id="dialog-content"></div></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
